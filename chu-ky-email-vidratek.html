@@ -1,0 +1,178 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Chữ ký email Vidratek</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lemonada:wght@700&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: form trái, xem trước + nút sao chép phải; hướng dẫn Outlook bên dưới */
+:root{
+  --bg:#f4f1ea; --surface:#ffffff; --fg:#1c1c1c; --muted:#5c524c; --line:#ddd5c7;
+  --brand:#633a3a; --accent:#eb4444; --btn:#dc2620; --btn-hover:#b81f1a; --ok:#2f6e45; --field:#ffffff;
+  --f-head:"Lemonada","IBM Plex Sans",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Arial,sans-serif;
+  --f-acc:"Space Grotesk","IBM Plex Sans",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1c1a19; --surface:#262322; --fg:#f4f1ea; --muted:#b8afa6; --line:#3d3735;
+  --brand:#f0c9c0; --accent:#f06a6a; --btn:#dc2620; --btn-hover:#b81f1a; --ok:#7cc496; --field:#1f1d1c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1c1a19; --surface:#262322; --fg:#f4f1ea; --muted:#b8afa6; --line:#3d3735;
+  --brand:#f0c9c0; --accent:#f06a6a; --btn:#dc2620; --btn-hover:#b81f1a; --ok:#7cc496; --field:#1f1d1c; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:32px}
+.eyebrow{font-family:var(--f-acc);font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);display:flex;align-items:center;gap:8px;margin:0}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:999px;background:var(--accent)}
+h1{font-family:var(--f-head);font-size:clamp(26px,4vw,36px);line-height:1.25;color:var(--brand);margin:8px 0 8px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{margin:0;color:var(--muted);max-width:62ch}
+.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.panel h2{font-size:18px;font-weight:600;margin:0;color:var(--fg)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:14px;font-weight:500;color:var(--fg)}
+.field .hint{font-size:13px;color:var(--muted)}
+.field input,.field select{font:inherit;font-size:15px;color:var(--fg);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;box-sizing:border-box;width:100%}
+.field input:focus-visible,.field select:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.row2{display:grid;grid-template-columns:1fr 120px;gap:12px}
+details{border-top:1px solid var(--line);padding-top:12px}
+details summary{cursor:pointer;font-size:14px;font-weight:500;color:var(--muted);min-height:32px;display:flex;align-items:center}
+details[open] summary{margin-bottom:12px}
+details .stack{display:flex;flex-direction:column;gap:16px}
+.preview{background:#ffffff;border:1px dashed var(--line);border-radius:12px;padding:24px;overflow-x:auto}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+button{font:inherit;font-size:15px;font-weight:600;min-height:48px;padding:0 24px;border-radius:999px;cursor:pointer}
+.primary{background:var(--btn);color:#fff;border:0}
+.primary:hover{background:var(--btn-hover)}
+.ghost{background:transparent;color:var(--fg);border:1.5px solid var(--line)}
+.ghost:hover{border-color:var(--brand)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.status{font-size:14px;color:var(--ok);font-weight:500;min-height:20px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps .panel{gap:10px}
+.steps h3{margin:0;font-size:16px;font-weight:600}
+.steps ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--fg)}
+kbd,.path{font-family:var(--f-acc);font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.note{font-size:14px;color:var(--muted);margin:0}
+textarea.code{position:absolute;left:-9999px;width:1px;height:1px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Vidratek · Nội bộ</p>
+    <h1>Tạo chữ ký email <em>Outlook</em> trong một phút</h1>
+    <p class="lead">Điền thông tin của bạn, bấm “Sao chép chữ ký”, rồi dán vào phần Signature của Outlook. Mẫu dùng chung cho toàn bộ nhân sự Vidratek.</p>
+  </header>
+
+  <div class="grid">
+    <form class="panel" id="form" autocomplete="off">
+      <h2>Thông tin của bạn</h2>
+      <div class="row2">
+        <div class="field"><label for="f-name">Họ và tên</label><input id="f-name" value="Phạm Thị Thuý Vi"></div>
+        <div class="field"><label for="f-hon">Danh xưng</label>
+          <select id="f-hon"><option value="">Không</option><option value="Ms" selected>Ms</option><option value="Mr">Mr</option></select></div>
+      </div>
+      <div class="field"><label for="f-title">Chức danh</label><input id="f-title" value="Director"></div>
+      <div class="field"><label for="f-phone">Số điện thoại</label><input id="f-phone" inputmode="tel" value="0879 483 562"></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" value="vi.pham@vidratek.com"></div>
+      <details>
+        <summary>Thông tin công ty (thường không cần sửa)</summary>
+        <div class="stack">
+          <div class="field"><label for="f-greet">Lời chào</label><input id="f-greet" value="Best regards,"></div>
+          <div class="field"><label for="f-company">Email chung</label><input id="f-company" value="contact@vidratek.com"></div>
+          <div class="field"><label for="f-addr">Địa chỉ</label><input id="f-addr" value="4F, Genpacific Building, Quang Trung Software City, HCMC, Vietnam"></div>
+          <div class="field"><label for="f-slogan">Slogan</label><input id="f-slogan" value="Technology that grows with your business"></div>
+          <div class="field"><label for="f-logo">Link logo trên website (tuỳ chọn)</label><input id="f-logo" placeholder="https://…/logo.png"><span class="hint">Để trống thì logo được nhúng sẵn vào chữ ký. Dùng link ảnh PNG công khai nếu logo không hiện ở Outlook trên web.</span></div>
+        </div>
+      </details>
+    </form>
+
+    <section class="panel" aria-labelledby="pv-h">
+      <h2 id="pv-h">Xem trước</h2>
+      <div class="preview"><div id="sig"></div></div>
+      <div class="actions">
+        <button type="button" class="primary" id="copy">Sao chép chữ ký</button>
+        <button type="button" class="ghost" id="copy-html">Sao chép mã HTML</button>
+        <span class="status" id="status" role="status" aria-live="polite"></span>
+      </div>
+      <p class="note">“Sao chép chữ ký” dùng để dán thẳng vào Outlook. “Mã HTML” dành cho IT khi cài chữ ký hàng loạt.</p>
+    </section>
+  </div>
+
+  <section aria-labelledby="how" style="display:flex;flex-direction:column;gap:16px">
+    <p class="eyebrow" id="how">Cách dán vào Outlook</p>
+    <div class="steps">
+      <div class="panel"><h3>Outlook trên Windows</h3>
+        <ol><li>Mở <span class="path">File › Options › Mail</span></li><li>Bấm <span class="path">Signatures…</span> › <span class="path">New</span>, đặt tên “Vidratek”</li><li>Bấm vào ô soạn, nhấn <kbd>Ctrl</kbd> + <kbd>V</kbd></li><li>Chọn chữ ký này ở mục “New messages” và “Replies/forwards”, bấm OK</li></ol></div>
+      <div class="panel"><h3>Outlook mới &amp; Outlook web</h3>
+        <ol><li>Bấm biểu tượng bánh răng <span class="path">Settings</span></li><li>Vào <span class="path">Accounts › Signatures</span></li><li>Đặt tên, dán vào ô soạn bằng <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>V</kbd></li><li>Chọn làm mặc định cho thư mới và trả lời, bấm Save</li></ol></div>
+      <div class="panel"><h3>Outlook trên Mac</h3>
+        <ol><li>Mở <span class="path">Outlook › Settings › Signatures</span></li><li>Bấm <span class="path">+</span> để tạo chữ ký mới</li><li>Xoá nội dung mẫu, dán bằng <kbd>⌘</kbd> + <kbd>V</kbd></li><li>Đóng cửa sổ, chọn chữ ký mặc định cho tài khoản</li></ol></div>
+    </div>
+    <p class="note">Font thương hiệu không có sẵn trong Outlook nên chữ ký dùng Arial để hiển thị giống nhau trên mọi máy.</p>
+  </section>
+  <textarea class="code" id="code" aria-hidden="true" tabindex="-1"></textarea>
+</div>
+
+<script>
+const LOGO = "data:image/png;base64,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";
+const $ = id => document.getElementById(id);
+const ids = ["name","hon","title","phone","email","greet","company","addr","slogan","logo"];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const telHref = p => { let d = p.replace(/[^\d+]/g,""); if (d.startsWith("0")) d = "+84" + d.slice(1); return "tel:" + d; };
+
+function build(v){
+  const F = "Arial,Helvetica,sans-serif";
+  const logo = /^https:\/\//.test(v.logo.trim()) ? v.logo.trim() : LOGO;
+  const hon = v.hon ? ` <span style="font-weight:normal;font-size:14px;color:#5c524c;">(${esc(v.hon)})</span>` : "";
+  const lbl = t => `<span style="font-family:${F};font-size:11px;font-weight:bold;letter-spacing:1px;color:#dc2620;">${t}</span>&nbsp;&nbsp;`;
+  const link = (href, text) => `<a href="${esc(href)}" style="color:#1c1c1c;text-decoration:none;">${esc(text)}</a>`;
+  return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:${F};color:#1c1c1c;">
+<tr><td colspan="2" style="padding:0 0 14px 0;font-family:${F};font-size:14px;color:#5c524c;">${esc(v.greet)}</td></tr>
+<tr>
+<td valign="middle" style="padding:0 22px 0 0;width:84px;"><img src="${logo}" width="84" height="84" alt="Vidratek" style="display:block;width:84px;height:84px;border:0;"></td>
+<td valign="middle" style="padding:0 0 0 22px;border-left:2px solid #eb4444;">
+<div style="font-family:${F};font-size:19px;font-weight:bold;line-height:24px;color:#633a3a;">${esc(v.name)}${hon}</div>
+<div style="font-family:${F};font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;line-height:18px;color:#633a3a;padding:2px 0 8px 0;">${esc(v.title)} &middot; Vidratek</div>
+<div style="font-family:${F};font-size:13px;line-height:21px;">${lbl("T")}${link(telHref(v.phone), v.phone)}&nbsp;&nbsp;<span style="color:#ddd5c7;">|</span>&nbsp;&nbsp;${lbl("E")}${link("mailto:"+v.email, v.email)}</div>
+<div style="font-family:${F};font-size:13px;line-height:21px;color:#5c524c;">${lbl("A")}${esc(v.addr)}</div>
+</td></tr>
+<tr><td colspan="2" style="padding:16px 0 0 0;">
+<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr>
+<td style="font-family:${F};font-size:12px;line-height:18px;color:#5c524c;border-top:1px solid #ddd5c7;padding:10px 0 0 0;">${esc(v.slogan)} &middot; <a href="mailto:${esc(v.company)}" style="color:#633a3a;font-weight:bold;text-decoration:none;">${esc(v.company)}</a></td>
+</tr></table>
+</td></tr>
+</table>`;
+}
+
+function values(){ const v = {}; ids.forEach(k => v[k] = $("f-"+k).value); return v; }
+function render(){ const html = build(values()); $("sig").innerHTML = html; $("code").value = html; }
+function say(msg){ $("status").textContent = msg; clearTimeout(say.t); say.t = setTimeout(() => $("status").textContent = "", 4000); }
+
+function selectNode(node){ const r = document.createRange(); r.selectNode(node); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+
+$("copy").addEventListener("click", async () => {
+  const html = $("code").value, text = $("sig").innerText;
+  try {
+    await navigator.clipboard.write([new ClipboardItem({"text/html": new Blob([html],{type:"text/html"}), "text/plain": new Blob([text],{type:"text/plain"})})]);
+    say("Đã sao chép. Dán vào Outlook nhé.");
+  } catch (e) {
+    selectNode($("sig").firstElementChild);
+    let ok = false; try { ok = document.execCommand("copy"); } catch (_) {}
+    say(ok ? "Đã sao chép. Dán vào Outlook nhé." : "Chữ ký đã được bôi đen, nhấn Ctrl/⌘ + C để sao chép.");
+  }
+});
+$("copy-html").addEventListener("click", async () => {
+  const html = $("code").value;
+  try { await navigator.clipboard.writeText(html); say("Đã sao chép mã HTML."); }
+  catch (e) { const t = $("code"); t.style.position="static"; t.style.width="100%"; t.style.height="160px"; t.removeAttribute("aria-hidden"); t.select(); say("Mã HTML đã được bôi đen, nhấn Ctrl/⌘ + C."); }
+});
+
+ids.forEach(k => $("f-"+k).addEventListener("input", render));
+$("f-hon").addEventListener("change", render);
+$("form").addEventListener("submit", e => e.preventDefault());
+render();
+</script>
+
+</body></html>
